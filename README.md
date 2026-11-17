@@ -1,0 +1,16 @@
+# UGV Project
+
+ROS 2 Jazzy + Gazebo Harmonic simulation of a UGV (camera, IMU, lidar).
+
+## Setup
+- WSL2 Ubuntu 24.04
+- ROS 2 Jazzy, `ros-jazzy-ros-gz`
+
+## Build
+    cd ~/ugv_project
+    colcon build --symlink-install
+    source install/setup.bash
+
+## Run
+    ros2 launch ugv_sim sim.launch.py      # sim + bridge
+    ros2 run ugv_nodes drive_circle        # example node
