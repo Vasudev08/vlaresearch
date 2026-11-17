@@ -39,6 +39,7 @@ def generate_launch_description():
             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             '/model/vehicle_blue/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
             '/model/vehicle_blue/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            '/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
         ],
         # Rename the long Gazebo topic names to the short ROS names
         remappings=[

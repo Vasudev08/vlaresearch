@@ -30,6 +30,11 @@
       filename="gz-sim-scene-broadcaster-system"
       name="gz::sim::systems::SceneBroadcaster">
     </plugin>
+    <!-- Required for any <sensor type="imu">: this system computes the readings -->
+    <plugin
+      filename="gz-sim-imu-system"
+      name="gz::sim::systems::Imu">
+    </plugin>
 
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>
@@ -120,6 +125,15 @@
             </box>
           </geometry>
         </collision>
+
+        <!-- IMU: measures angular velocity and linear acceleration of the chassis.
+             Pose is relative to the chassis link (here: its centre). -->
+        <sensor name="imu_sensor" type="imu">
+          <pose>0 0 0 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>100</update_rate>
+          <topic>imu</topic>
+        </sensor>
       </link>
 
       <link name='front_left_wheel'>
