@@ -12,5 +12,6 @@ ROS 2 Jazzy + Gazebo Harmonic simulation of a UGV (camera, IMU, lidar).
     source install/setup.bash
 
 ## Run
-    ros2 launch ugv_sim sim.launch.py      # sim + bridge
+    ros2 launch ugv_sim sim.launch.py      # sim + bridge + RViz (lidar & camera views)
+    ros2 launch ugv_sim sim.launch.py rviz:=false   # without RViz
     ros2 run ugv_nodes teleop_arrows       # drive with the arrow keys (second terminal)

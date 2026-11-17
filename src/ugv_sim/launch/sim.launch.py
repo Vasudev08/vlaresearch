@@ -3,6 +3,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -18,6 +19,12 @@ def generate_launch_description():
         'world',
         default_value=os.path.join(pkg_share, 'worlds', 'ugv_world.sdf'),
         description='Path to the SDF world file',
+    )
+
+    declare_rviz = DeclareLaunchArgument(
+        'rviz',
+        default_value='true',
+        description='Open RViz2 with the lidar and camera views (rviz:=false to skip)',
     )
 
     # Start Gazebo (-r = run immediately instead of starting paused)
@@ -41,6 +48,8 @@ def generate_launch_description():
             '/model/vehicle_blue/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             '/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
             '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
+            '/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image',
+            '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
         ],
         # Rename the long Gazebo topic names to the short ROS names
         remappings=[
@@ -49,4 +58,30 @@ def generate_launch_description():
         ],
     )
 
-    return LaunchDescription([declare_world, gz_sim, bridge])
+    # --- Visualisation (RViz2) -------------------------------------------
+    # Gazebo doesn't publish the sensor poses to ROS, so RViz wouldn't know where
+    # the lidar and camera sit on the robot. These static transforms (TF) tell it.
+    # Values must match the sensor <pose> entries (relative to the chassis link)
+    # in the world file.
+    def static_tf(x, z, child):
+        return Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            arguments=['--x', str(x), '--y', '0', '--z', str(z),
+                       '--frame-id', 'vehicle_blue/chassis',
+                       '--child-frame-id', child],
+        )
+
+    lidar_tf = static_tf(0.5, 0.4, 'vehicle_blue/chassis/lidar')
+    camera_tf = static_tf(1.07, 0.15, 'vehicle_blue/chassis/camera')
+
+    rviz = Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', os.path.join(pkg_share, 'rviz', 'ugv.rviz')],
+        condition=IfCondition(LaunchConfiguration('rviz')),
+    )
+
+    return LaunchDescription([
+        declare_world, declare_rviz, gz_sim, bridge, lidar_tf, camera_tf, rviz,
+    ])
