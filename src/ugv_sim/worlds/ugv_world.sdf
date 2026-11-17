@@ -30,6 +30,13 @@
       filename="gz-sim-scene-broadcaster-system"
       name="gz::sim::systems::SceneBroadcaster">
     </plugin>
+    <!-- Required for camera/lidar sensors: renders their data on the GPU
+         (llvmpipe software GL in your WSL setup) using the ogre2 engine -->
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
     <!-- Required for any <sensor type="imu">: this system computes the readings -->
     <plugin
       filename="gz-sim-imu-system"
@@ -133,6 +140,50 @@
           <always_on>true</always_on>
           <update_rate>100</update_rate>
           <topic>imu</topic>
+        </sensor>
+
+        <!-- Small cylinder so you can see where the lidar is mounted (visual only) -->
+        <visual name="lidar_visual">
+          <pose>0.5 0 0.34 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.06</radius>
+              <length>0.12</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- 2D lidar: a single horizontal ring of 360 beams around the robot.
+             Mounted above the chassis top so the beams don't hit the robot itself. -->
+        <sensor name="lidar" type="gpu_lidar">
+          <pose>0.5 0 0.4 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <topic>scan</topic>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.2</min>
+              <max>30.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
         </sensor>
       </link>
 

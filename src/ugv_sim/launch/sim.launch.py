@@ -40,6 +40,7 @@ def generate_launch_description():
             '/model/vehicle_blue/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
             '/model/vehicle_blue/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
             '/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
+            '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
         ],
         # Rename the long Gazebo topic names to the short ROS names
         remappings=[
