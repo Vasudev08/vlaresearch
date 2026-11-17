@@ -4,9 +4,11 @@ ROS 2 Jazzy + Gazebo Harmonic simulation of a UGV (camera, IMU, lidar).
 
 ## Quick start (new Windows laptop)
 
-1. In PowerShell (admin), once: `wsl --install -d Ubuntu-24.04`, then `wsl --update`.
-   Also install the latest NVIDIA driver on the Windows side.
-2. In Ubuntu:
+1. *Skip if you already have WSL2 with Ubuntu 24.04* (check in PowerShell: `wsl -l -v`; it should
+   list `Ubuntu-24.04` with VERSION `2`). Otherwise, in PowerShell (admin):
+   `wsl --install -d Ubuntu-24.04`. Either way, run `wsl --update` and make sure the latest
+   NVIDIA driver is installed on the Windows side.
+2. Open Ubuntu 24.04 and run:
 
         sudo apt update && sudo apt install -y git
         git clone https://github.com/Vasudev08/vlaresearch.git ~/ugv_project

@@ -10,13 +10,18 @@ Goal: from a fresh Windows machine to a driving robot in about 30 minutes
 
 1. Install the latest **NVIDIA driver** from nvidia.com (Windows driver only; never install a Linux
    NVIDIA driver inside WSL).
-2. In PowerShell (as administrator):
+2. **Already have WSL2 with Ubuntu 24.04? Skip the install.** Check in PowerShell:
+   ```
+   wsl -l -v
+   ```
+   You want to see `Ubuntu-24.04` with VERSION `2`. (If it says VERSION 1, run
+   `wsl --set-version Ubuntu-24.04 2`.) Otherwise install it, in PowerShell as administrator:
    ```
    wsl --install -d Ubuntu-24.04
-   wsl --update
    ```
    Reboot if asked, then open **Ubuntu 24.04** from the Start menu and create a user.
-3. Windows 11 (or Windows 10 22H2 with a recent WSL) shows Linux GUI windows automatically (WSLg).
+3. Either way, update WSL itself (PowerShell): `wsl --update`
+4. Windows 11 (or Windows 10 22H2 with a recent WSL) shows Linux GUI windows automatically (WSLg).
 
 ## 2. Get the code and build (inside Ubuntu)
 
