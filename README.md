@@ -2,6 +2,8 @@
 
 ROS 2 Jazzy + Gazebo Harmonic simulation of a UGV (camera, IMU, lidar).
 
+**New machine? See [SETUP.md](SETUP.md)** for the quick start (scripts in `scripts/`).
+
 ## Setup
 - WSL2 Ubuntu 24.04
 - ROS 2 Jazzy, `ros-jazzy-ros-gz`
