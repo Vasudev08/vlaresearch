@@ -44,3 +44,5 @@ Kept separate from ROS 2, in [vla/](vla/README.md): its own Python environment, 
 
     vla/setup_vamos.sh                     # once: installs VAMOS + its model inside vla/ (~13 GB)
     vla/vamos.sh <image> --goal X Y        # draw VAMOS's predicted paths on a camera frame
+    vla/serve.sh                           # live loop, terminal 2: planning server (VAMOS + path checker)
+    scripts/vla_navigate.sh 9 0            # live loop, terminal 3: drive to world point (9, 0)

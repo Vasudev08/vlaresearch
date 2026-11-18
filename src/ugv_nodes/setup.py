@@ -21,6 +21,7 @@ setup(
             # <command name> = <python module>:<function>
             'teleop_arrows = ugv_nodes.teleop_arrows:main',
             'dataset_logger = ugv_nodes.dataset_logger:main',
+            'vla_navigator = ugv_nodes.vla_navigator:main',
         ],
     },
 )
