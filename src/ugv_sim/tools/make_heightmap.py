@@ -13,8 +13,10 @@ each direction, so you can drive to easy and hard ground on purpose:
 Gazebo heightmap rules:
   - image must be square, with side length 2^n + 1 (we use 257)
   - grayscale: black = lowest point, white = highest point
-The real-world size and height range are set in the world SDF (<size> and the terrain model <pose>).
-Here we work in metres and convert at the end: pixel 0..1 -> Z_MIN..Z_MAX.
+The real-world size and height range are set in the world SDF (<size>).
+Here we work in metres relative to the flat spawn area (z = 0 here) and convert
+at the end: pixel 0..1 -> Z_MIN..Z_MAX. In the world, pixel 0 is at z = 0, so
+the spawn area ends up at z = -Z_MIN = 1 m.
 
 Usage:
   python3 make_heightmap.py [output.png] [seed]
@@ -27,7 +29,7 @@ from PIL import Image
 
 SIZE = 257            # pixels per side (2^8 + 1)
 WORLD_M = 60.0        # must match <size> x/y in the world SDF
-Z_MIN, Z_MAX = -1.0, 4.0  # world heights for black/white. SDF: <size> z = 5, model <pose> z = -1
+Z_MIN, Z_MAX = -1.0, 4.0  # heights (relative to spawn) for black/white. SDF <size> z = 5
 FLAT_RADIUS_M = 6.0   # perfectly flat spawn area (z = 0) around the origin
 BLEND_M = 6.0         # distance over which flat blends into the terrain
 

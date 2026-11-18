@@ -59,14 +59,14 @@
 
     <!-- Varied terrain from a heightmap image (see tools/make_heightmap.py):
          ramp + plateau to +x, steep hill to +y, boulders to -x, trench to -y.
-         <size> = x y z extent in metres (image black..white = 0..5 m). The model
-         <pose> lowers it by 1 m so heights run -1..4 m and the flat spawn area
-         sits at z = 0. (Don't use the heightmap's <pos> for this: the physics
-         engine ignores it, so the collision ground ends up 1 m above the visual.)
+         <size> = x y z extent in metres: image black..white = z 0..5 m, and the
+         flat spawn area sits at z = 1 m (so the trench can go below it).
+         Don't shift the terrain up/down with <pos> or the model <pose>: in
+         Gazebo Harmonic physics ignores <pos> and rendering ignores <pose>, so
+         the ground you see and the ground you drive on would no longer match.
          The URI is resolved relative to this world file. -->
     <model name="terrain">
       <static>true</static>
-      <pose>0 0 -1 0 0 0</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
@@ -100,11 +100,11 @@
       </link>
     </model>
 
-    <!-- Obstacles on the flat spawn area (z = 0 there, so they sit on the ground).
+    <!-- Obstacles on the flat spawn area (ground is at z = 1 m there).
          The robot spawns at (0, 2) facing +x; none of these block its straight path. -->
     <model name="rock_box">
       <static>true</static>
-      <pose>4 0.3 0.25 0 0 0.4</pose>
+      <pose>4 0.3 1.25 0 0 0.4</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.6 0.6 0.5</size></box></geometry>
@@ -121,7 +121,7 @@
 
     <model name="post">
       <static>true</static>
-      <pose>3.5 4.2 0.75 0 0 0</pose>
+      <pose>3.5 4.2 1.75 0 0 0</pose>
       <link name="link">
         <collision name="collision">
           <geometry><cylinder><radius>0.15</radius><length>1.5</length></cylinder></geometry>
@@ -140,7 +140,7 @@
          0.3 m-radius wheels may climb it, so it's a "maybe traversable" case. -->
     <model name="log">
       <static>true</static>
-      <pose>-3 -1 0.12 1.5708 0 0.3</pose>
+      <pose>-3 -1 1.12 1.5708 0 0.3</pose>
       <link name="link">
         <collision name="collision">
           <geometry><cylinder><radius>0.12</radius><length>3</length></cylinder></geometry>
@@ -157,7 +157,7 @@
 
     <model name="wall">
       <static>true</static>
-      <pose>-4 4 0.5 0 0 0</pose>
+      <pose>-4 4 1.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.2 3 1</size></box></geometry>
@@ -173,7 +173,7 @@
     </model>
 
     <model name='vehicle_blue'>
-      <pose>0 2 0.325 0 -0 0</pose>
+      <pose>0 2 1.325 0 -0 0</pose>
 
       <link name='chassis'>
         <pose>-0.151427 -0 0.175 0 -0 0</pose>
@@ -649,6 +649,18 @@
         <min_linear_velocity>-0.5</min_linear_velocity>
         <max_angular_velocity>1</max_angular_velocity>
         <min_angular_velocity>-1</min_angular_velocity>
+      </plugin>
+
+      <!-- Ground-truth 3D odometry. The DiffDrive odometry above is computed from
+           the wheels in 2D (z, roll and pitch are always 0, and it drifts when
+           wheels slip). This one reads the true pose from the simulator. -->
+      <plugin
+        filename="gz-sim-odometry-publisher-system"
+        name="gz::sim::systems::OdometryPublisher">
+        <dimensions>3</dimensions>
+        <odom_publish_frequency>50</odom_publish_frequency>
+        <odom_topic>ground_truth/odom</odom_topic>
+        <tf_topic>ground_truth/tf</tf_topic>
       </plugin>
 
     </model>
