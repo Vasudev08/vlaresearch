@@ -57,18 +57,22 @@
       <direction>-0.5 0.1 -0.9</direction>
     </light>
 
-    <!-- Rough terrain from a heightmap image (see tools/make_heightmap.py).
-         <size> = x y z extent in metres; the image's black..white maps to 0..z.
+    <!-- Varied terrain from a heightmap image (see tools/make_heightmap.py):
+         ramp + plateau to +x, steep hill to +y, boulders to -x, trench to -y.
+         <size> = x y z extent in metres (image black..white = 0..5 m). The model
+         <pose> lowers it by 1 m so heights run -1..4 m and the flat spawn area
+         sits at z = 0. (Don't use the heightmap's <pos> for this: the physics
+         engine ignores it, so the collision ground ends up 1 m above the visual.)
          The URI is resolved relative to this world file. -->
     <model name="terrain">
       <static>true</static>
+      <pose>0 0 -1 0 0 0</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <heightmap>
               <uri>heightmap.png</uri>
-              <size>60 60 4</size>
-              <pos>0 0 0</pos>
+              <size>60 60 5</size>
             </heightmap>
           </geometry>
           <surface>
@@ -89,10 +93,81 @@
                 <diffuse>terrain_diffuse.png</diffuse>
                 <normal>terrain_normal.png</normal>
               </texture>
-              <size>60 60 4</size>
-              <pos>0 0 0</pos>
+              <size>60 60 5</size>
             </heightmap>
           </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Obstacles on the flat spawn area (z = 0 there, so they sit on the ground).
+         The robot spawns at (0, 2) facing +x; none of these block its straight path. -->
+    <model name="rock_box">
+      <static>true</static>
+      <pose>4 0.3 0.25 0 0 0.4</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.5</size></box></geometry>
+          <material>
+            <ambient>0.45 0.42 0.4 1</ambient>
+            <diffuse>0.45 0.42 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="post">
+      <static>true</static>
+      <pose>3.5 4.2 0.75 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.15</radius><length>1.5</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.8 0.5 0.1 1</ambient>
+            <diffuse>0.8 0.5 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- A fallen log lying on the ground: low enough (0.24 m) that the
+         0.3 m-radius wheels may climb it, so it's a "maybe traversable" case. -->
+    <model name="log">
+      <static>true</static>
+      <pose>-3 -1 0.12 1.5708 0 0.3</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.12</radius><length>3</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.12</radius><length>3</length></cylinder></geometry>
+          <material>
+            <ambient>0.35 0.22 0.1 1</ambient>
+            <diffuse>0.35 0.22 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall">
+      <static>true</static>
+      <pose>-4 4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 3 1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 3 1</size></box></geometry>
+          <material>
+            <ambient>0.6 0.6 0.65 1</ambient>
+            <diffuse>0.6 0.6 0.65 1</diffuse>
+          </material>
         </visual>
       </link>
     </model>

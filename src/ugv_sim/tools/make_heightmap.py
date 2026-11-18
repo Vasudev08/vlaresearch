@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""Generate a rough-terrain heightmap PNG for Gazebo.
+"""Generate a varied-terrain heightmap PNG for Gazebo.
+
+The map has a flat spawn area in the middle and a different kind of terrain in
+each direction, so you can drive to easy and hard ground on purpose:
+
+    +x (east)   ramp up to a plateau with steep cliff edges
+    +y (north)  a big steep hill
+    -x (west)   boulder field (many small bumps)
+    -y (south)  a 1 m deep trench running east-west
+    everywhere  gentle rolling noise on top
 
 Gazebo heightmap rules:
   - image must be square, with side length 2^n + 1 (we use 257)
   - grayscale: black = lowest point, white = highest point
-The real-world size and height are set in the world SDF (<size>), not here.
+The real-world size and height range are set in the world SDF (<size> and the terrain model <pose>).
+Here we work in metres and convert at the end: pixel 0..1 -> Z_MIN..Z_MAX.
 
 Usage:
   python3 make_heightmap.py [output.png] [seed]
@@ -17,8 +27,9 @@ from PIL import Image
 
 SIZE = 257            # pixels per side (2^8 + 1)
 WORLD_M = 60.0        # must match <size> x/y in the world SDF
-FLAT_RADIUS_M = 6.0   # perfectly flat spawn area around the origin
-BLEND_M = 8.0         # distance over which flat blends into rough terrain
+Z_MIN, Z_MAX = -1.0, 4.0  # world heights for black/white. SDF: <size> z = 5, model <pose> z = -1
+FLAT_RADIUS_M = 6.0   # perfectly flat spawn area (z = 0) around the origin
+BLEND_M = 6.0         # distance over which flat blends into the terrain
 
 
 def value_noise(size, cells, rng):
@@ -28,27 +39,59 @@ def value_noise(size, cells, rng):
     return np.asarray(img)
 
 
+def smoothstep(edge0, edge1, x):
+    """0 below edge0, 1 above edge1, smooth S-curve in between."""
+    t = np.clip((x - edge0) / (edge1 - edge0), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def build_height(rng):
+    """Return a SIZE x SIZE array of terrain heights in metres."""
+    coords = (np.arange(SIZE) / (SIZE - 1) - 0.5) * WORLD_M
+    # Image row 0 is the +y edge of the world, so flip y for the rows
+    xx, yy = np.meshgrid(coords, coords[::-1])
+
+    # Gentle rolling ground everywhere (about 0..0.8 m)
+    z = np.zeros((SIZE, SIZE), dtype=np.float32)
+    for cells, amp in [(6, 0.5), (16, 0.2), (60, 0.08)]:
+        z += amp * value_noise(SIZE, cells, rng)
+
+    # East: 8 m long ramp up to a 2.5 m plateau (~17 deg slope). The plateau is
+    # 12 m wide in y and drops off with ~1.5 m wide, near-vertical cliffs.
+    ramp = smoothstep(11, 19, xx)
+    width = 1.0 - smoothstep(6, 7.5, np.abs(yy))
+    z += 2.5 * ramp * width
+
+    # North: a steep round hill, 3.5 m tall, centred 20 m out (~25 deg sides)
+    r = np.hypot(xx, yy - 20)
+    z += 3.5 * (1.0 - smoothstep(0, 8, r))
+
+    # West: boulder field, random rounded bumps 0.3..0.9 m tall
+    for _ in range(60):
+        bx, by = rng.uniform(-27, -11), rng.uniform(-9, 9)
+        radius, h = rng.uniform(0.5, 1.2), rng.uniform(0.3, 0.9)
+        z += h * np.exp(-((xx - bx) ** 2 + (yy - by) ** 2) / (2 * (radius / 2) ** 2))
+
+    # South: trench along x at y = -15, 2.5 m wide at the bottom, 1 m deep
+    across = np.abs(yy + 15)
+    along = 1.0 - smoothstep(18, 20, np.abs(xx))
+    z -= 1.0 * (1.0 - smoothstep(1.25, 2.0, across)) * along
+
+    # Flat spawn area: blend everything down to exactly z = 0 near the origin
+    z *= smoothstep(FLAT_RADIUS_M, FLAT_RADIUS_M + BLEND_M, np.hypot(xx, yy))
+    return np.clip(z, Z_MIN, Z_MAX)
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'heightmap.png'
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else 42
     rng = np.random.default_rng(seed)
 
-    # Sum of octaves: big hills + medium bumps + small roughness
-    height = np.zeros((SIZE, SIZE), dtype=np.float32)
-    for cells, amp in [(4, 1.0), (10, 0.5), (30, 0.2), (80, 0.06)]:
-        height += amp * value_noise(SIZE, cells, rng)
-    height = (height - height.min()) / (height.max() - height.min())
-
-    # Flatten the area around the world origin so the robot spawns on level ground
-    coords = (np.arange(SIZE) / (SIZE - 1) - 0.5) * WORLD_M
-    xx, yy = np.meshgrid(coords, coords)
-    dist = np.hypot(xx, yy)
-    t = np.clip((dist - FLAT_RADIUS_M) / BLEND_M, 0.0, 1.0)
-    t = t * t * (3 - 2 * t)  # smoothstep
-    height *= t
-
-    Image.fromarray((height * 65535).astype(np.uint16)).save(out)
-    print(f'wrote {out} ({SIZE}x{SIZE}, 16-bit, seed {seed})')
+    z = build_height(rng)
+    pixels = (z - Z_MIN) / (Z_MAX - Z_MIN)
+    Image.fromarray((pixels * 65535).astype(np.uint16)).save(out)
+    print(f'wrote {out} ({SIZE}x{SIZE}, 16-bit, seed {seed}), '
+          f'heights {z.min():.2f}..{z.max():.2f} m')
 
     # Gazebo's terrain renderer expects a diffuse (colour) texture and a
     # normal map. Without them it crashes while compiling its shader.
