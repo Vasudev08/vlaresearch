@@ -1,6 +1,7 @@
 # UGV Project
 
-ROS 2 Jazzy + Gazebo Harmonic simulation of a UGV (camera, IMU, lidar).
+ROS 2 Jazzy + Gazebo Harmonic simulation of a UGV (RGB + depth camera, IMU, 2D + 3D lidar) on
+varied terrain, with tools to record rosbags and log training datasets.
 
 ## Quick start (new Windows laptop)
 
@@ -35,3 +36,5 @@ Stop the sim with Ctrl+C. Full guide and troubleshooting: [SETUP.md](SETUP.md).
     ros2 launch ugv_sim sim.launch.py      # sim + bridge + RViz (lidar & camera views)
     ros2 launch ugv_sim sim.launch.py rviz:=false   # without RViz
     ros2 run ugv_nodes teleop_arrows       # drive with the arrow keys (second terminal)
+    scripts/record.sh                      # record all topics to bags/ (third terminal)
+    scripts/log_dataset.sh                 # save RGB/depth/pose/command samples to datasets/

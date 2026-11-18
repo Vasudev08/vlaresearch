@@ -20,6 +20,7 @@ setup(
         'console_scripts': [
             # <command name> = <python module>:<function>
             'teleop_arrows = ugv_nodes.teleop_arrows:main',
+            'dataset_logger = ugv_nodes.dataset_logger:main',
         ],
     },
 )

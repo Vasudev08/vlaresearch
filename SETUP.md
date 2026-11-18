@@ -51,7 +51,8 @@ Terminal 1:
 cd ~/ugv_project
 scripts/run.sh                 # or: USE_GPU=1 scripts/run.sh
 ```
-You get a Gazebo window and an RViz window (lidar points + camera image).
+You get a Gazebo window and an RViz window (3D lidar + 2D lidar in 3D view, camera and depth
+images on the left; tick "Depth points" to also show the depth camera as 3D points).
 
 Terminal 2, click it to give it focus:
 ```
@@ -62,15 +63,45 @@ Up/Down = speed, Left/Right = turn, Space = stop, `q` = quit.
 
 Stop the simulation with **Ctrl+C in terminal 1**.
 
+### Recording data (optional, terminal 3, while the sim runs)
+
+```
+scripts/record.sh              # everything, to a rosbag in bags/   (~15 MB/s)
+scripts/log_dataset.sh         # training samples to datasets/<date>_<time>/ (2 per second)
+scripts/log_dataset.sh run1 5  # ... to datasets/run1/, 5 per second
+```
+Stop either with Ctrl+C. A dataset folder holds `rgb/*.png`, `depth/*.npy` (metres) and
+`samples.csv` (true pose, speeds, command, IMU per sample); see the top of
+[dataset_logger.py](src/ugv_nodes/ugv_nodes/dataset_logger.py) for the columns.
+
+## World
+
+The robot starts on a flat area (z = 1 m) with a few obstacles: a rock, a post, a log you
+might climb, and a wall. Around it, each direction is a different kind of terrain:
+
+| Direction (from the start, facing +x) | Terrain |
+|---|---|
+| ahead (+x) | ramp up to a plateau with cliff edges |
+| left (+y) | steep round hill |
+| behind (-x) | boulder field |
+| right (-y) | 1 m deep trench |
+
+To change it, edit [make_heightmap.py](src/ugv_sim/tools/make_heightmap.py) and run it from
+`src/ugv_sim/worlds/`.
+
 ## Topics
 
 | Topic | Type | What |
 |---|---|---|
 | `/cmd_vel` | `geometry_msgs/Twist` | drive commands (in) |
-| `/odom` | `nav_msgs/Odometry` | wheel odometry |
+| `/odom` | `nav_msgs/Odometry` | wheel odometry (2D: z/roll/pitch are always 0) |
+| `/ground_truth/odom` | `nav_msgs/Odometry` | true 3D pose and velocity from the simulator |
 | `/imu` | `sensor_msgs/Imu` | 100 Hz IMU |
 | `/scan` | `sensor_msgs/LaserScan` | 2D lidar, 360 beams |
 | `/camera/image_raw`, `/camera/camera_info` | `sensor_msgs/Image`, `CameraInfo` | RGB camera 640x480 |
+| `/depth_camera/depth`, `/depth_camera/camera_info` | `sensor_msgs/Image` (32FC1), `CameraInfo` | depth in metres, 320x240, same view as the RGB camera |
+| `/depth_camera/depth/points` | `sensor_msgs/PointCloud2` | depth camera as 3D points |
+| `/lidar3d/points` | `sensor_msgs/PointCloud2` | 3D lidar, 16 rings x 512 beams, ±15° |
 
 ## Troubleshooting
 
