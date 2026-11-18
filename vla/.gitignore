@@ -1,0 +1,14 @@
+# Everything big or third-party stays out of git.
+# (Comments must be on their own line in .gitignore.)
+
+# VAMOS source code, cloned by setup_vamos.sh (it has no license, so don't commit it)
+upstream/
+# Python 3.11 environment with torch etc. (~6 GB)
+.venv/
+# the uv tool, its download cache and its Python install
+.uv/
+# model weights (~6 GB each)
+models/
+# images and results our scripts write
+outputs/
+__pycache__/

@@ -38,3 +38,9 @@ Stop the sim with Ctrl+C. Full guide and troubleshooting: [SETUP.md](SETUP.md).
     ros2 run ugv_nodes teleop_arrows       # drive with the arrow keys (second terminal)
     scripts/record.sh                      # record all topics to bags/ (third terminal)
     scripts/log_dataset.sh                 # save RGB/depth/pose/command samples to datasets/
+
+## Vision-language-action models
+Kept separate from ROS 2, in [vla/](vla/README.md): its own Python environment, ignored by colcon.
+
+    vla/setup_vamos.sh                     # once: installs VAMOS + its model inside vla/ (~13 GB)
+    vla/vamos.sh <image> --goal X Y        # draw VAMOS's predicted paths on a camera frame
