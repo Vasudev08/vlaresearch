@@ -50,6 +50,12 @@ def generate_launch_description():
             '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
             '/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image',
             '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
+            # Depth camera: float image (metres), its point cloud, and lens info
+            '/depth_camera/depth@sensor_msgs/msg/Image[gz.msgs.Image',
+            '/depth_camera/depth/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
+            '/depth_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
+            # 3D lidar point cloud
+            '/lidar3d/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
         ],
         # Rename the long Gazebo topic names to the short ROS names
         remappings=[
@@ -74,6 +80,8 @@ def generate_launch_description():
 
     lidar_tf = static_tf(0.5, 0.4, 'vehicle_blue/chassis/lidar')
     camera_tf = static_tf(1.07, 0.15, 'vehicle_blue/chassis/camera')
+    depth_tf = static_tf(1.07, 0.15, 'vehicle_blue/chassis/depth_camera')
+    lidar3d_tf = static_tf(-0.3, 0.8, 'vehicle_blue/chassis/lidar3d')
 
     rviz = Node(
         package='rviz2',
@@ -83,5 +91,6 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        declare_world, declare_rviz, gz_sim, bridge, lidar_tf, camera_tf, rviz,
+        declare_world, declare_rviz, gz_sim, bridge,
+        lidar_tf, camera_tf, depth_tf, lidar3d_tf, rviz,
     ])

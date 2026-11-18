@@ -220,6 +220,92 @@
             </clip>
           </camera>
         </sensor>
+
+        <!-- Depth camera: same pose and field of view as the RGB camera, so its
+             pixels line up with the colour image (at half the resolution).
+             Each pixel is the distance in metres along the camera's forward axis.
+             Gazebo publishes:  depth_camera/depth         (32-bit float image)
+                                depth_camera/depth/points  (3D point cloud)
+                                depth_camera/camera_info   (lens model) -->
+        <sensor name="depth_camera" type="depth_camera">
+          <pose>1.07 0 0.15 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <topic>depth_camera/depth</topic>
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image>
+              <width>320</width>
+              <height>240</height>
+              <format>R_FLOAT32</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>30</far>
+            </clip>
+          </camera>
+        </sensor>
+
+        <!-- 3D lidar mast: a thin pole with a puck, so the sensor sits high enough
+             that its downward beams clear the chassis (visual only). -->
+        <visual name="lidar3d_mast">
+          <pose>-0.3 0 0.48 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>0.4</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.3 0.3 0.3 1</diffuse>
+          </material>
+        </visual>
+        <visual name="lidar3d_visual">
+          <pose>-0.3 0 0.73 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.07</radius>
+              <length>0.1</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+
+        <!-- 3D lidar, similar to a 16-channel spinning lidar (e.g. VLP-16):
+             16 rings stacked from -15 deg to +15 deg, 512 beams per ring.
+             The 2D lidar above has 1 ring; this one sees the ground's shape.
+             Gazebo publishes:  lidar3d/points  (3D point cloud) -->
+        <sensor name="lidar3d" type="gpu_lidar">
+          <pose>-0.3 0 0.8 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <topic>lidar3d</topic>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>512</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>16</samples>
+                <resolution>1</resolution>
+                <min_angle>-0.2618</min_angle>
+                <max_angle>0.2618</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.3</min>
+              <max>30.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </lidar>
+        </sensor>
       </link>
 
       <link name='front_left_wheel'>
