@@ -17,5 +17,7 @@ source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 
 float() { [[ "$1" == *.* ]] && echo "$1" || echo "$1.0"; }  # ROS params are typed
-exec ros2 run ugv_nodes vla_navigator --ros-args -p use_sim_time:=true \
-  -p goal_x:="$(float "$1")" -p goal_y:="$(float "$2")" -p instruction:="${3:-}"
+ARGS=(-p use_sim_time:=true -p goal_x:="$(float "$1")" -p goal_y:="$(float "$2")")
+# Only pass an instruction if one was given: ROS can't parse an empty "instruction:="
+if [ -n "${3:-}" ]; then ARGS+=(-p instruction:="$3"); fi
+exec ros2 run ugv_nodes vla_navigator --ros-args "${ARGS[@]}"
