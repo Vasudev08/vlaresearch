@@ -34,7 +34,10 @@ sudo apt install -y \
   mesa-utils
 
 echo "==> Building the workspace"
+# ROS's setup.bash reads variables it never defines, which `set -u` treats as fatal.
+set +u
 source /opt/ros/jazzy/setup.bash
+set -u
 colcon build --symlink-install
 
 echo

@@ -3,7 +3,7 @@
 #
 # Usage:
 #   scripts/run.sh                 # default (CPU) renderer
-#   USE_GPU=1 scripts/run.sh       # try the GPU renderer (see scripts/check_gpu.sh first)
+#   USE_GPU=1 scripts/run.sh       # GPU renderer, NVIDIA adapter (GPU_NAME=Intel to change)
 #   scripts/run.sh rviz:=false     # extra args go to `ros2 launch`
 set -e
 cd "$(dirname "$0")/.."
@@ -22,7 +22,10 @@ fi
 
 if [ "${USE_GPU:-0}" = 1 ]; then
   export GALLIUM_DRIVER=d3d12
-  echo "Using GPU renderer (GALLIUM_DRIVER=d3d12)"
+  # Laptops often have an Intel iGPU plus an NVIDIA dGPU; Mesa picks the Intel one by
+  # default. Choose the adapter by name (override with e.g. GPU_NAME=Intel).
+  export MESA_D3D12_DEFAULT_ADAPTER_NAME="${GPU_NAME:-NVIDIA}"
+  echo "Using GPU renderer (d3d12, adapter: $MESA_D3D12_DEFAULT_ADAPTER_NAME)"
 fi
 
 exec ros2 launch ugv_sim sim.launch.py "$@"
