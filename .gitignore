@@ -5,3 +5,7 @@ log/
 # Python
 __pycache__/
 *.pyc
+
+# Recorded data (can be large)
+bags/
+datasets/
