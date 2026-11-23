@@ -21,6 +21,13 @@ def generate_launch_description():
         description='Path to the SDF world file',
     )
 
+    declare_gz_args = DeclareLaunchArgument(
+        'gz_args',
+        default_value='-r',
+        description="Gazebo options. Headless (no window, e.g. for automated tests): "
+                    "gz_args:='-s -r --headless-rendering'",
+    )
+
     declare_rviz = DeclareLaunchArgument(
         'rviz',
         default_value='true',
@@ -32,7 +39,7 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(
             os.path.join(ros_gz_sim_share, 'launch', 'gz_sim.launch.py')
         ),
-        launch_arguments={'gz_args': ['-r ', world]}.items(),
+        launch_arguments={'gz_args': [LaunchConfiguration('gz_args'), ' ', world]}.items(),
     )
 
     # Bridge Gazebo <-> ROS 2 topics
@@ -58,6 +65,10 @@ def generate_launch_description():
             '/depth_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
             # 3D lidar point cloud
             '/lidar3d/points@sensor_msgs/msg/PointCloud2[gz.msgs.PointCloudPacked',
+            # Demo world only (demo_world.sdf): chase camera behind the robot and an
+            # overhead camera, for videos. In other worlds these topics just stay silent.
+            '/chase_camera/image@sensor_msgs/msg/Image[gz.msgs.Image',
+            '/overview_camera/image@sensor_msgs/msg/Image[gz.msgs.Image',
         ],
         # Rename the long Gazebo topic names to the short ROS names
         remappings=[
@@ -93,6 +104,6 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        declare_world, declare_rviz, gz_sim, bridge,
+        declare_world, declare_gz_args, declare_rviz, gz_sim, bridge,
         lidar_tf, camera_tf, depth_tf, lidar3d_tf, rviz,
     ])

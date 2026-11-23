@@ -4,7 +4,9 @@
 # Usage:
 #   scripts/run.sh                 # default (CPU) renderer
 #   USE_GPU=1 scripts/run.sh       # GPU renderer, NVIDIA adapter (GPU_NAME=Intel to change)
+#   scripts/run.sh world:=demo     # the demo world (trail, creek, trees)
 #   scripts/run.sh rviz:=false     # extra args go to `ros2 launch`
+#   EVENT=1 scripts/run.sh world:=demo   # + event camera (event_sim.launch.py, demo_event_world.sdf)
 set -e
 cd "$(dirname "$0")/.."
 
@@ -28,4 +30,19 @@ if [ "${USE_GPU:-0}" = 1 ]; then
   echo "Using GPU renderer (d3d12, adapter: $MESA_D3D12_DEFAULT_ADAPTER_NAME)"
 fi
 
-exec ros2 launch ugv_sim sim.launch.py "$@"
+# world:=NAME (no slash) means src/ugv_sim/worlds/NAME_world.sdf, e.g. world:=demo
+# (with EVENT=1: NAME_event_world.sdf, made by src/ugv_sim/tools/add_event_camera.py)
+LAUNCH=sim.launch.py
+SUFFIX=_world.sdf
+if [ "${EVENT:-0}" = 1 ]; then
+  LAUNCH=event_sim.launch.py
+  SUFFIX=_event_world.sdf
+fi
+args=()
+for a in "$@"; do
+  if [[ "$a" == world:=* && "$a" != */* ]]; then
+    a="world:=$(ros2 pkg prefix ugv_sim)/share/ugv_sim/worlds/${a#world:=}$SUFFIX"
+  fi
+  args+=("$a")
+done
+exec ros2 launch ugv_sim $LAUNCH "${args[@]}"
