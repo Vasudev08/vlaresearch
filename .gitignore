@@ -9,3 +9,9 @@ __pycache__/
 # Recorded data (can be large)
 bags/
 datasets/
+
+# Third-party event camera plugin (fetched by scripts/setup_event_camera.sh)
+src/gz_event_camera_plugin/
+
+# Personal editor settings
+.vscode/
