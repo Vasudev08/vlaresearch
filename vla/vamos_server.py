@@ -5,12 +5,19 @@ The ROS 2 node `vla_navigator` (system Python) sends it the current camera
 image, depth image, robot pose and goal; it answers with waypoints. The two
 programs only share JSON over a local socket, so their Python packages never mix.
 
-    POST /plan    {rgb, rgb_shape, depth, depth_shape, pose, goal, instruction}
-                  rgb = base64 of raw RGB bytes, depth = base64 of float32 metres
+    POST /plan    {rgb, rgb_shape, depth, depth_shape, pose, goal, instruction
+                   [, height_map, known]}
+                  rgb = base64 of raw RGB bytes, depth = base64 of float32 metres,
+                  height_map / known = 21x21 lists (affordance grid, optional)
                -> {status, turn, waypoints, source, goal_dist, candidates, debug_png}
     GET  /health  -> {"ok": true}
 
 Run it with vla/serve.sh (loads the model once, then serves requests).
+
+How paths are judged (--affordance):
+    none                               depth-image clearance check (the original checker)
+    rules                              the same rules as a cost map on the height map
+    affordance/models/affordance.onnx  the learned affordance model
 """
 import argparse
 import base64
@@ -25,11 +32,12 @@ from PIL import Image
 
 import navigation_planner as nav
 import vamos_paths
+from scorer import Scorer   # affordance/ is put on sys.path by navigation_planner
 
 VLA_DIR = Path(__file__).resolve().parent
 
 
-def make_handler(vamos_fn, save_dir):
+def make_handler(vamos_fn, save_dir, scorer=None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):  # silence the default per-request log line
             pass
@@ -56,8 +64,12 @@ def make_handler(vamos_fn, save_dir):
                 depth = np.frombuffer(base64.b64decode(req['depth']), np.float32) \
                     .reshape(req['depth_shape'])
                 t0 = time.time()
+                hm = req.get('height_map')
                 res = nav.plan(rgb, depth, req['pose'], req['goal'], vamos_fn,
-                               req.get('instruction', ''))
+                               req.get('instruction', ''),
+                               height_map=np.array(hm, np.float32) if hm is not None else None,
+                               known=np.array(req['known'], np.float32) if hm is not None else None,
+                               scorer=scorer, explore=bool(req.get('explore', False)))
                 debug = res.pop('debug')
                 buf = io.BytesIO()
                 debug.save(buf, format='PNG')
@@ -86,6 +98,10 @@ def main():
     ap.add_argument('--no-vamos', action='store_true',
                     help='skip the model: checker + arcs only (for testing without a GPU)')
     ap.add_argument('--save', action='store_true', help='also save every debug image to vla/outputs/live/')
+    ap.add_argument('--affordance', default='none',
+                    help="how to judge paths: none (depth checker), rules, or a path to an .onnx model")
+    ap.add_argument('--threshold', type=float, default=None,
+                    help='cost at or above which a path is unsafe (default: rules 1.0, model from metrics.json)')
     args = ap.parse_args()
 
     vamos_fn = None
@@ -101,7 +117,12 @@ def main():
     if args.save:
         save_dir = VLA_DIR / 'outputs' / 'live'
         save_dir.mkdir(parents=True, exist_ok=True)
-    server = HTTPServer(('127.0.0.1', args.port), make_handler(vamos_fn, save_dir))
+    scorer = None
+    if args.affordance != 'none':
+        scorer = Scorer(args.affordance, args.threshold)
+        print(f'Judging paths with the {scorer.name} cost map (threshold {scorer.threshold:.3f})',
+              flush=True)
+    server = HTTPServer(('127.0.0.1', args.port), make_handler(vamos_fn, save_dir, scorer))
     print(f'Planning server ready on http://127.0.0.1:{args.port} '
           f'({"no VAMOS" if args.no_vamos else "VAMOS " + args.quant})', flush=True)
     try:

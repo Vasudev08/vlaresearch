@@ -1,0 +1,26 @@
+{
+  "n": 187,
+  "n_failed": 31,
+  "auroc_model_line": 0.6894127377998346,
+  "auroc_rules_line": 0.8134822167080231,
+  "threshold_model": 0.2197440266609192,
+  "threshold_rules_tuned": 1.073578953742981,
+  "model": {
+    "accuracy": 0.7165775401069518,
+    "recall_fail": 0.4838709677419355,
+    "recall_ok": 0.7628205128205128
+  },
+  "rules_designed": {
+    "accuracy": 0.7165775401069518,
+    "recall_fail": 0.8064516129032258,
+    "recall_ok": 0.6987179487179487
+  },
+  "rules_tuned": {
+    "accuracy": 0.7219251336898396,
+    "recall_fail": 0.7741935483870968,
+    "recall_ok": 0.7115384615384616
+  },
+  "train_episodes": 988,
+  "epochs": 60,
+  "pos_weight": 3.0
+}

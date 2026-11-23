@@ -66,6 +66,20 @@ Server per planning step (`navigation_planner.plan`):
 `vla/serve.sh --no-vamos` runs the same loop with only checker + arcs (no GPU needed), which is a
 handy baseline to compare VAMOS against.
 
+### Judging paths with a cost map (affordance model)
+
+`vla_navigator` also builds a height map from the depth camera and 3D lidar and sends the
+21 x 21 patch around the robot with each request. Choose how the server uses it:
+
+    vla/serve.sh                                                   # original depth checker
+    vla/serve.sh --affordance rules                                # same rules, as a cost map
+    vla/serve.sh --affordance affordance/models/affordance.onnx    # learned affordance model
+
+With a cost map, a path's score is its worst cell (the VAMOS rule); paths at or above the
+threshold are rejected, and the planner prefers paths that end near the goal with low cost.
+The cost map is drawn in the top-down panel of the debug image. Training the model:
+[affordance/README.md](../affordance/README.md).
+
 Test run (2026-11-17), goal (9, 0) with the rock in the way: cycle 1 rejected all 10 VAMOS paths
 (too close to the rock) and drove an arc; cycle 2 drove a VAMOS path (10/10 safe); cycle 3 drove
 straight in. Goal reached in 3 planning cycles, each taking 4–5 s.

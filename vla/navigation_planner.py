@@ -14,9 +14,16 @@ Frames used here (all in metres):
   world frame   the simulator's fixed frame, where goals and waypoints live
 """
 import math
+import sys
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+# The cost-map code lives in affordance/ (numpy only), shared with training
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'affordance'))
+from costmap import path_cost  # noqa: E402
+from terrain import GRID, MID, RES  # noqa: E402
 
 # --- Robot and camera geometry (must match ugv_world.sdf) --------------------
 HFOV = 1.047                       # both cameras' horizontal field of view (rad)
@@ -147,13 +154,22 @@ def arc(curvature, length=4.0, n=20):
                      (1 - np.cos(curvature * s)) / curvature], -1)
 
 
-def plan(rgb, depth, pose, goal_xy, vamos_fn=None, instruction=''):
+def plan(rgb, depth, pose, goal_xy, vamos_fn=None, instruction='',
+         height_map=None, known=None, scorer=None, explore=False):
     """One planning step.
 
     rgb      PIL image (640x480)        depth  float32 array (240x320), metres
     pose     dict x, y, z, roll, pitch, yaw (world frame, from ground truth)
     goal_xy  (x, y) goal in the world frame
     vamos_fn function(image, goal_pixel, instruction) -> list of pixel paths, or None
+    height_map, known   21x21 height map around the robot + known mask (affordance grid,
+             see affordance/terrain.py), sent by vla_navigator
+    scorer   affordance.scorer.Scorer: turns the height map into a cost map. If given (and a
+             height map was sent), paths are judged by their worst cell on the cost map
+             instead of by the depth-image clearance check.
+    explore  True right after a 'blocked' turn: don't answer 'turn' (face the goal) but look
+             for a path in the current view, so the robot can detour around an obstacle that
+             sits between it and the goal (otherwise it turns back and forth forever).
 
     Returns a dict:
       status     'arrived' | 'turn' | 'ok' | 'blocked'
@@ -172,8 +188,34 @@ def plan(rgb, depth, pose, goal_xy, vamos_fn=None, instruction=''):
     result = {'status': 'ok', 'turn': 0.0, 'waypoints': [], 'source': '',
               'goal_dist': dist, 'candidates': []}
 
+    # Candidate paths: (source, level-frame xy points starting at the robot[, pixel path]).
+    # Created here, before any early return, because finish() draws them.
+    candidates = []
     points = depth_to_level_points(depth, roll, pitch)
     mask, obstacles = find_obstacles(points)
+
+    # How paths are judged: cost map (affordance model or rules) if we have one, else the
+    # depth-image clearance check. The level frame is the affordance grid's frame.
+    costmap = None
+    if scorer is not None and height_map is not None:
+        known = np.ones_like(height_map) if known is None else known
+        costmap = scorer(np.asarray(height_map, np.float32), np.asarray(known, np.float32))
+        result['scorer'] = scorer.name
+
+    def judge(path):
+        """(safe?, info) for a level-frame path."""
+        if costmap is not None:
+            c = path_cost(costmap, path)
+            return c < scorer.threshold, {'cost': round(c, 3)}
+        cl = clearance(path, obstacles)
+        return cl > HALF_WIDTH, {'clearance': round(cl, 2)}
+
+    def badness(path, info):
+        """Lower is better: how far the path ends from the subgoal, plus its risk."""
+        end = float(np.linalg.norm(path[-1] - sub))
+        if 'cost' in info:   # 3 m of detour is worth as much as reaching the threshold
+            return end + 3.0 * info['cost'] / scorer.threshold
+        return end - 0.3 * min(info['clearance'], 3.0)
 
     def finish(status, chosen=None, note=''):
         result['status'] = status
@@ -182,22 +224,27 @@ def plan(rgb, depth, pose, goal_xy, vamos_fn=None, instruction=''):
             result['waypoints'] = world.round(3).tolist()
         px_list = [c[2] if len(c) > 2 else None for c in candidates]
         result['debug'] = draw_debug(rgb, mask, result, px_list, chosen, goal_px, obstacles,
-                                     sub, roll, pitch, note or status)
+                                     sub, roll, pitch, note or status, costmap, known,
+                                     scorer.threshold if costmap is not None else None)
         return result
 
     sub = goal_level if dist <= SUBGOAL_DIST else goal_level / dist * SUBGOAL_DIST
+    if explore and abs(bearing) > MAX_BEARING:
+        # Exploring (the last plan was blocked and the robot turned away): aim at the edge of
+        # the view on the goal's side instead of turning back to face the obstacle again.
+        b = math.copysign(MAX_BEARING, bearing)
+        sub = min(dist, SUBGOAL_DIST) * np.array([math.cos(b), math.sin(b)])
     sub3 = np.array([[sub[0], sub[1], -BASE_HEIGHT]])
     goal_px, _ = level_to_pixel(sub3, roll, pitch, W, H)
     goal_px = goal_px[0]
 
     if dist < 1.0:
         return finish('arrived', note='arrived at goal')
-    if abs(bearing) > MAX_BEARING:
+    if abs(bearing) > MAX_BEARING and not explore:
         result['turn'] = bearing
         return finish('turn', note=f'goal is {math.degrees(bearing):.0f} deg off: turning')
 
     # Candidate paths: (source, level-frame xy points starting at the robot[, pixel path])
-    candidates = []
     if dist <= DIRECT_DIST:
         candidates.append(('direct', np.array([[0, 0], sub])))
     elif vamos_fn is not None:
@@ -208,14 +255,12 @@ def plan(rgb, depth, pose, goal_xy, vamos_fn=None, instruction=''):
                 candidates.append(('vamos', np.array([[0.0, 0.0]] + pts), path_px))
 
     for cand in candidates:
-        cand_clear = clearance(cand[1], obstacles)
-        result['candidates'].append({'source': cand[0], 'clearance': round(cand_clear, 2),
-                                     'safe': cand_clear > HALF_WIDTH})
+        ok, info = judge(cand[1])
+        result['candidates'].append({'source': cand[0], 'safe': bool(ok), **info})
     safe = [(c, r) for c, r in zip(candidates, result['candidates']) if r['safe']]
     if safe:
-        # Prefer the path that ends closest to the (sub)goal, then the one with more room
-        best = min(safe, key=lambda cr: np.linalg.norm(cr[0][1][-1] - sub)
-                   - 0.3 * min(cr[1]['clearance'], 3.0))
+        # Prefer the path that ends closest to the (sub)goal and is least risky
+        best = min(safe, key=lambda cr: badness(cr[0][1], cr[1]))
         result['source'] = best[0][0]
         return finish('ok', best[0][1], f'{best[0][0]}: {len(safe)}/{len(candidates)} paths safe')
 
@@ -224,23 +269,28 @@ def plan(rgb, depth, pose, goal_xy, vamos_fn=None, instruction=''):
     for k in np.linspace(-0.8, 0.8, 17):
         path = arc(k)
         end_px, vis = level_to_pixel(np.c_[path[-1:], [-BASE_HEIGHT]], roll, pitch, W, H)
-        if not vis[0] or clearance(path, obstacles) <= HALF_WIDTH:
+        ok, info = judge(path)
+        if not vis[0] or not ok:
             continue
-        score = np.linalg.norm(path[-1] - sub)
+        score = badness(path, info)
         if score < best_score:
             best, best_score = path, score
     if best is not None:
         result['source'] = 'arc'
         return finish('ok', best, f'all {len(candidates)} planner paths blocked: using an arc')
 
-    # Nothing drivable in view: turn away from the side with more obstacles
-    left = np.sum(obstacles[:, 1] > 0) if len(obstacles) else 0
-    right = len(obstacles) - left
+    # Nothing drivable in view: turn away from the worse side
+    if costmap is not None:
+        left, right = costmap[:MID].mean(), costmap[MID + 1:].mean()   # row 0 = left
+    else:
+        left = np.sum(obstacles[:, 1] > 0) if len(obstacles) else 0
+        right = len(obstacles) - left
     result['turn'] = -0.6 if left > right else 0.6
     return finish('blocked', note='no safe path in view: turning to look elsewhere')
 
 
-def draw_debug(rgb, mask, result, px_list, chosen, goal_px, obstacles, sub, roll, pitch, note):
+def draw_debug(rgb, mask, result, px_list, chosen, goal_px, obstacles, sub, roll, pitch, note,
+               costmap=None, known=None, threshold=None):
     """Camera view (obstacles tinted red, candidate paths, chosen path) + top-down view."""
     W, H = rgb.size
     img = rgb.copy()
@@ -273,6 +323,16 @@ def draw_debug(rgb, mask, result, px_list, chosen, goal_px, obstacles, sub, roll
 
     def tp(xy):
         return ox - xy[1] * scale, oy - xy[0] * scale
+    if costmap is not None:
+        # Cost map cells: green = fine, yellow = near the threshold, red = above it
+        for row in range(GRID):
+            for col in range(GRID):
+                if known is not None and known[row][col] < 0.5:
+                    continue
+                c = min(costmap[row][col] / threshold, 2.0) / 2.0
+                x0, y0 = tp((col * RES - RES / 2, (MID - row) * RES + RES / 2))
+                t.rectangle([x0, y0, x0 + RES * scale - 1, y0 + RES * scale - 1],
+                            fill=(int(40 + 200 * c), int(140 * (1 - c) + 40), 40))
     for r in range(2, 12, 2):
         t.ellipse([ox - r * scale, oy - r * scale, ox + r * scale, oy + r * scale], outline=(60, 60, 60))
     for x, y in obstacles[::3]:
@@ -284,7 +344,8 @@ def draw_debug(rgb, mask, result, px_list, chosen, goal_px, obstacles, sub, roll
     t.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], outline=(255, 0, 255), width=2)
     t.rectangle([ox - HALF_WIDTH * scale, oy - 0.86 * scale, ox + HALF_WIDTH * scale,
                  oy + 1.1 * scale], outline=(120, 160, 255), width=2)
-    t.text((6, 5), 'top-down (2 m rings)', fill=(200, 200, 200))
+    t.text((6, 5), 'top-down (2 m rings)' + (f", {result.get('scorer')} cost map"
+                                             if costmap is not None else ''), fill=(200, 200, 200))
 
     out = Image.new('RGB', (W + top.width, H))
     out.paste(img, (0, 0))
