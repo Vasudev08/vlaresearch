@@ -1,0 +1,11 @@
+Judging paths with the rules cost map (threshold 1.000)
+Planning server ready on http://127.0.0.1:8790 (no VAMOS)
+/home/vasu/ugv_project/vla/navigation_planner.py:70: RuntimeWarning: invalid value encountered in multiply
+  cam = np.stack([d, -(u - cx) * d / f, -(v - cy) * d / f], axis=-1)
+/home/vasu/ugv_project/vla/navigation_planner.py:94: RuntimeWarning: invalid value encountered in subtract
+  du = p[1:-1, 2:] - p[1:-1, :-2]          # left-right neighbour difference
+/home/vasu/ugv_project/vla/navigation_planner.py:95: RuntimeWarning: invalid value encountered in subtract
+  dv = p[2:, 1:-1] - p[:-2, 1:-1]          # up-down neighbour difference
+plan: ok       via arc    0/0 safe, goal 9.2 m, 0.1 s
+plan: ok       via arc    0/0 safe, goal 5.8 m, 0.1 s
+plan: ok       via direct 1/1 safe, goal 2.2 m, 0.1 s

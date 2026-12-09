@@ -1,0 +1,39 @@
+[INFO] [1795892636.791337719] [vla_navigator]: Goal (-20.0, 0.0), server http://127.0.0.1:8790
+[INFO] [1795892637.120973883] [vla_navigator]: Waiting for camera, depth and /ground_truth/odom...
+[INFO] [1795892637.204286223] [vla_navigator]: -> PLANNING
+[INFO] [1795892637.328378793] [vla_navigator]: -> TURN: turn, turning -33 deg
+[INFO] [1795892639.841749656] [vla_navigator]: -> SETTLE
+[INFO] [1795892640.992544547] [vla_navigator]: -> PLANNING
+[INFO] [1795892643.610455032] [vla_navigator]: -> TURN: blocked, turning -34 deg
+[INFO] [1795892643.352404186] [vla_navigator]: -> SETTLE
+[INFO] [1795892644.506911404] [vla_navigator]: -> PLANNING
+[INFO] [1795892647.168076963] [vla_navigator]: -> FOLLOW: arc path, 20 points (0/10 candidates safe, 2.6 s)
+[INFO] [1795892657.873962755] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892659.029866484] [vla_navigator]: -> PLANNING
+[INFO] [1795892659.153625068] [vla_navigator]: -> TURN: turn, turning 54 deg
+[INFO] [1795892662.183943374] [vla_navigator]: -> SETTLE
+[INFO] [1795892663.357285309] [vla_navigator]: -> PLANNING
+[INFO] [1795892663.487789461] [vla_navigator]: -> FOLLOW: direct path, 2 points (1/1 candidates safe, 0.1 s)
+Traceback (most recent call last):
+  File "/home/vasu/ugv_project/install/ugv_nodes/lib/ugv_nodes/vla_navigator", line 33, in <module>
+    sys.exit(load_entry_point('ugv-nodes', 'console_scripts', 'vla_navigator')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vasu/ugv_project/build/ugv_nodes/ugv_nodes/vla_navigator.py", line 400, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+    call_coroutine = take_from_wait_list(entity)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 478, in _take_subscription
+    msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+[ros2run]: Process exited with failure 1

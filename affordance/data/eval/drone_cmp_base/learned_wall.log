@@ -1,0 +1,19 @@
+[INFO] [1795891677.662286027] [vla_navigator]: Goal (-6.5, 6.0), server http://127.0.0.1:8790
+[INFO] [1795891675.611585239] [vla_navigator]: Waiting for camera, depth and /ground_truth/odom...
+[INFO] [1795891675.761672381] [vla_navigator]: -> PLANNING
+[INFO] [1795891678.562550337] [vla_navigator]: -> FOLLOW: arc path, 20 points (0/10 candidates safe, 2.6 s)
+[INFO] [1795891688.131887234] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795891689.209954905] [vla_navigator]: -> PLANNING
+[INFO] [1795891689.337984894] [vla_navigator]: -> TURN: turn, turning 60 deg
+[INFO] [1795891691.918797379] [vla_navigator]: -> SETTLE
+[INFO] [1795891693.106025341] [vla_navigator]: -> PLANNING
+[INFO] [1795891695.586336277] [vla_navigator]: -> TURN: blocked, turning -34 deg
+[INFO] [1795891697.313396785] [vla_navigator]: -> SETTLE
+[INFO] [1795891698.518663113] [vla_navigator]: -> PLANNING
+[INFO] [1795891701.135529272] [vla_navigator]: -> FOLLOW: vamos path, 6 points (2/6 candidates safe, 2.5 s)
+[INFO] [1795891706.993726887] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795891706.185117617] [vla_navigator]: -> PLANNING
+[INFO] [1795891706.317229418] [vla_navigator]: -> TURN: turn, turning 26 deg
+[INFO] [1795891707.808057915] [vla_navigator]: -> SETTLE
+[INFO] [1795891708.985608914] [vla_navigator]: -> PLANNING
+[INFO] [1795891709.122973273] [vla_navigator]: -> FOLLOW: direct path, 2 points (1/1 candidates safe, 0.1 s)

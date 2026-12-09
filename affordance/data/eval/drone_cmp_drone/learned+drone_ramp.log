@@ -1,0 +1,43 @@
+[INFO] [1795892222.064960320] [vla_navigator]: Goal (21.0, 0.0), server http://127.0.0.1:8790
+[INFO] [1795892222.551103214] [vla_navigator]: Waiting for camera, depth and /ground_truth/odom...
+[INFO] [1795892222.684148887] [vla_navigator]: -> PLANNING
+[INFO] [1795892222.819627224] [vla_navigator]: -> TURN: turn, turning -110 deg
+[INFO] [1795892228.188093487] [vla_navigator]: -> SETTLE
+[INFO] [1795892229.364459582] [vla_navigator]: -> PLANNING
+[INFO] [1795892232.056979133] [vla_navigator]: -> FOLLOW: vamos path, 6 points (9/10 candidates safe, 2.6 s)
+[INFO] [1795892243.917543282] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892245.071424920] [vla_navigator]: -> PLANNING
+[INFO] [1795892247.813756696] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.6 s)
+[INFO] [1795892253.505710377] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892254.651409584] [vla_navigator]: -> PLANNING
+[INFO] [1795892257.266630873] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.5 s)
+[INFO] [1795892261.865136940] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892262.983865855] [vla_navigator]: -> PLANNING
+[INFO] [1795892265.586953069] [vla_navigator]: -> FOLLOW: vamos path, 3 points (7/7 candidates safe, 2.5 s)
+[INFO] [1795892271.622926149] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892272.727485872] [vla_navigator]: -> PLANNING
+[INFO] [1795892275.387628737] [vla_navigator]: -> TURN: blocked, turning -34 deg
+[INFO] [1795892276.887411774] [vla_navigator]: -> SETTLE
+[INFO] [1795892277.990598781] [vla_navigator]: -> PLANNING
+[INFO] [1795892280.515457313] [vla_navigator]: -> TURN: blocked, turning -34 deg
+[INFO] [1795892280.134952699] [vla_navigator]: -> SETTLE
+[INFO] [1795892281.280538684] [vla_navigator]: -> PLANNING
+[INFO] [1795892283.910817091] [vla_navigator]: -> FOLLOW: vamos path, 6 points (2/2 candidates safe, 2.5 s)
+[INFO] [1795892296.384141139] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892297.537312136] [vla_navigator]: -> PLANNING
+[INFO] [1795892297.653423251] [vla_navigator]: -> TURN: turn, turning 116 deg
+[INFO] [1795892301.788164011] [vla_navigator]: -> SETTLE
+[INFO] [1795892302.920847490] [vla_navigator]: -> PLANNING
+[INFO] [1795892305.452493714] [vla_navigator]: -> FOLLOW: vamos path, 6 points (7/10 candidates safe, 2.5 s)
+[INFO] [1795892311.031988880] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892310.516872460] [vla_navigator]: -> PLANNING
+[INFO] [1795892310.642348045] [vla_navigator]: -> TURN: turn, turning 29 deg
+[INFO] [1795892311.941438400] [vla_navigator]: -> SETTLE
+[INFO] [1795892313.063049518] [vla_navigator]: -> PLANNING
+[INFO] [1795892315.618627397] [vla_navigator]: -> FOLLOW: vamos path, 6 points (9/9 candidates safe, 2.5 s)
+[INFO] [1795892321.942928325] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795892323.044891908] [vla_navigator]: -> PLANNING
+[INFO] [1795892325.788612080] [vla_navigator]: -> TURN: blocked, turning 34 deg
+[INFO] [1795892327.292907837] [vla_navigator]: -> SETTLE
+[INFO] [1795892328.414499843] [vla_navigator]: -> PLANNING
+[INFO] [1795892330.899369541] [vla_navigator]: -> FOLLOW: vamos path, 3 points (1/1 candidates safe, 2.4 s)

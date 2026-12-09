@@ -1,0 +1,9 @@
+[INFO] [1795892435.976985650] [drone_scout]: mode lead, altitude 10.0 m, lead 6.0 m
+[INFO] [1795892436.208351904] [drone_scout]: WAIT -> TAKEOFF
+[INFO] [1795892445.255379905] [drone_scout]: TAKEOFF -> LEAD
+[INFO] [1795892464.838628696] [drone_scout]: goal now None
+[INFO] [1795892467.827673524] [drone_scout]: goal now [21.  0.]
+[INFO] [1795892606.181435980] [drone_scout]: goal now [-20.   0.]
+[INFO] [1795892609.706438980] [drone_scout]: goal now [-20.   0.]
+[INFO] [1795892669.567751645] [drone_scout]: goal now [0. 0.]
+[INFO] [1795892671.563333684] [drone_scout]: goal now [  0. -19.]

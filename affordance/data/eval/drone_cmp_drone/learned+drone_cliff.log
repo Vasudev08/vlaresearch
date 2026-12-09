@@ -1,0 +1,7 @@
+[INFO] [1795892366.256582106] [vla_navigator]: Goal (17.0, 10.0), server http://127.0.0.1:8790
+[INFO] [1795892366.981407616] [vla_navigator]: Waiting for camera, depth and /ground_truth/odom...
+[INFO] [1795892367.106255205] [vla_navigator]: -> PLANNING
+[INFO] [1795892367.275726090] [vla_navigator]: -> TURN: turn, turning 147 deg
+[INFO] [1795892372.417494615] [vla_navigator]: -> SETTLE
+[INFO] [1795892371.631247781] [vla_navigator]: -> PLANNING
+[INFO] [1795892374.446877068] [vla_navigator]: -> FOLLOW: arc path, 20 points (0/10 candidates safe, 2.7 s)

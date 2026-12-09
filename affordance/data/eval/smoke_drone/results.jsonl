@@ -1,0 +1,1 @@
+{"config": "rules+drone", "scenario": "rock", "outcome": "success", "sim_time": 25.2, "wall_time": 26.7, "distance": 8.5, "final_goal_dist": 1.0, "plans": 3, "max_tilt_deg": 2.3, "known": 0.709}

@@ -1,0 +1,12 @@
+[INFO] [1795122707.041512825] [ros_gz_bridge]: Creating ROS->GZ service bridge [/world/train_5/set_pose (ros_gz_interfaces/srv/SetEntityPose -> /)]
+[INFO] [1795122707.044686477] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/r0/cmd_vel (geometry_msgs/msg/Twist) -> /model/r0/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [1795122707.052246611] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/r0/gt_odom (gz.msgs.Odometry) -> /model/r0/gt_odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1795122707.060096561] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/r1/cmd_vel (geometry_msgs/msg/Twist) -> /model/r1/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [1795122707.062495250] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/r1/gt_odom (gz.msgs.Odometry) -> /model/r1/gt_odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1795122707.063583752] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/r2/cmd_vel (geometry_msgs/msg/Twist) -> /model/r2/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [1795122707.068596641] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/r2/gt_odom (gz.msgs.Odometry) -> /model/r2/gt_odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[INFO] [1795122707.070598270] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/r3/cmd_vel (geometry_msgs/msg/Twist) -> /model/r3/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [1795122707.075633006] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/r3/gt_odom (gz.msgs.Odometry) -> /model/r3/gt_odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[1;36mDbg[0m ODE Heightfield AABB: min = {-31.9376, -31.9376, -0.05} max = {31.9376, 31.9376, 3.03704}
+[INFO] [1795122708.980244024] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[INFO] [1795124636.310293227] [rclcpp]: signal_handler(SIGINT/SIGTERM)

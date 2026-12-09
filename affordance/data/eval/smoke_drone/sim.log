@@ -1,0 +1,110 @@
+[INFO] [launch]: All log files can be found below /home/vasu/.ros/log/2026-11-28-12-45-54-776694-PVFA-N0157659-254804
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [254819]
+[INFO] [parameter_bridge-2]: process started with pid [254820]
+[INFO] [static_transform_publisher-3]: process started with pid [254822]
+[INFO] [static_transform_publisher-4]: process started with pid [254823]
+[INFO] [static_transform_publisher-5]: process started with pid [254854]
+[INFO] [static_transform_publisher-6]: process started with pid [254855]
+[INFO] [parameter_bridge-7]: process started with pid [254856]
+[INFO] [static_transform_publisher-8]: process started with pid [254857]
+[INFO] [event_visualizer-9]: process started with pid [254860]
+[INFO] [parameter_bridge-10]: process started with pid [254862]
+[INFO] [static_transform_publisher-11]: process started with pid [254866]
+[INFO] [event_visualizer-12]: process started with pid [254869]
+[static_transform_publisher-3] [INFO] [1795891554.971933252] [static_transform_publisher_TAbYjcM0gigIUXAQ]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.500000', '0.000000', '0.400000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/lidar'
+[static_transform_publisher-4] [INFO] [1795891554.977308262] [static_transform_publisher_Hl5zx47P31fyWX6S]: Spinning until stopped - publishing transform
+[static_transform_publisher-4] translation: ('1.070000', '0.000000', '0.150000')
+[static_transform_publisher-4] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-4] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/camera'
+[static_transform_publisher-6] [INFO] [1795891555.003486993] [static_transform_publisher_0KWUUL1BCBJq7xRm]: Spinning until stopped - publishing transform
+[static_transform_publisher-6] translation: ('-0.300000', '0.000000', '0.800000')
+[static_transform_publisher-6] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-6] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/lidar3d'
+[static_transform_publisher-5] [INFO] [1795891555.010630383] [static_transform_publisher_NEt6Ci4s85GVaKdS]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('1.070000', '0.000000', '0.150000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-5] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/depth_camera'
+[static_transform_publisher-11] [INFO] [1795891555.016457937] [drone_sensors_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-11] translation: ('0.000000', '0.000000', '-0.080000')
+[static_transform_publisher-11] rotation: ('0.000000', '0.707107', '0.000000', '0.707107')
+[static_transform_publisher-11] from 'drone' to 'drone_sensors'
+[parameter_bridge-2] [INFO] [1795891555.018571456] [ugv_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[static_transform_publisher-8] [INFO] [1795891555.019586561] [static_transform_publisher_GVTyHkrsoNXpX4xD]: Spinning until stopped - publishing transform
+[static_transform_publisher-8] translation: ('1.070000', '0.000000', '0.150000')
+[static_transform_publisher-8] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-8] from 'vehicle_blue/chassis' to 'event_camera'
+[parameter_bridge-2] [INFO] [1795891555.020246046] [ugv_bridge]: Creating ROS->GZ Bridge: [/model/vehicle_blue/cmd_vel (geometry_msgs/msg/Twist) -> /model/vehicle_blue/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.021552709] [ugv_bridge]: Creating GZ->ROS Bridge: [/model/vehicle_blue/odometry (gz.msgs.Odometry) -> /model/vehicle_blue/odometry (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.022631212] [ugv_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.023059411] [ugv_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.024094376] [ugv_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.024554385] [ugv_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.025531431] [ugv_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.026267315] [ugv_bridge]: Creating GZ->ROS Bridge: [/depth_camera/depth (gz.msgs.Image) -> /depth_camera/depth (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.026762840] [ugv_bridge]: Creating GZ->ROS Bridge: [/depth_camera/depth/points (gz.msgs.PointCloudPacked) -> /depth_camera/depth/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.027438312] [ugv_bridge]: Creating GZ->ROS Bridge: [/depth_camera/camera_info (gz.msgs.CameraInfo) -> /depth_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.027896099] [ugv_bridge]: Creating GZ->ROS Bridge: [/lidar3d/points (gz.msgs.PointCloudPacked) -> /lidar3d/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.028768640] [ugv_bridge]: Creating GZ->ROS Bridge: [/chase_camera/image (gz.msgs.Image) -> /chase_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795891555.029242882] [ugv_bridge]: Creating GZ->ROS Bridge: [/overview_camera/image (gz.msgs.Image) -> /overview_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1795891555.029332455] [event_camera_bridge]: Creating GZ->ROS Bridge: [/event_camera/image (gz.msgs.Image) -> /event_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795891555.034552561] [drone_bridge]: Creating ROS->GZ Bridge: [/X3/gazebo/command/twist (geometry_msgs/msg/Twist) -> /X3/gazebo/command/twist (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795891555.035789973] [drone_bridge]: Creating ROS->GZ Bridge: [/X3/enable (std_msgs/msg/Bool) -> /X3/enable (gz.msgs.Boolean)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795891555.036263775] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/odom_gz (gz.msgs.Odometry) -> /drone/odom_gz (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795891555.037287797] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/depth (gz.msgs.Image) -> /drone/depth (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795891555.038277483] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/camera_info (gz.msgs.CameraInfo) -> /drone/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795891555.038737943] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/imu (gz.msgs.IMU) -> /drone/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795891555.039118539] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/event_camera/image (gz.msgs.Image) -> /drone/event_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[gazebo-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-29.8833, -29.8833, -6.63542e-15} max = {29.8833, 29.8833, 5}
+[parameter_bridge-10] [INFO] [1795891556.727530663] [drone_bridge]: Passing message from ROS std_msgs/msg/Bool to Gazebo gz.msgs.Boolean (showing msg only once per type)
+[parameter_bridge-10] [INFO] [1795891556.727600302] [drone_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[parameter_bridge-2] [INFO] [1795891589.817255030] [ugv_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [event_visualizer-12]: sending signal 'SIGINT' to process[event_visualizer-12]
+[INFO] [static_transform_publisher-11]: sending signal 'SIGINT' to process[static_transform_publisher-11]
+[INFO] [parameter_bridge-10]: sending signal 'SIGINT' to process[parameter_bridge-10]
+[INFO] [event_visualizer-9]: sending signal 'SIGINT' to process[event_visualizer-9]
+[ERROR] [static_transform_publisher-11]: process has died [pid 254866, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher --z -0.08 --pitch 1.570796 --frame-id drone --child-frame-id drone_sensors --ros-args -r __node:=drone_sensors_tf'].
+[INFO] [static_transform_publisher-8]: sending signal 'SIGINT' to process[static_transform_publisher-8]
+[INFO] [parameter_bridge-7]: sending signal 'SIGINT' to process[parameter_bridge-7]
+[INFO] [static_transform_publisher-6]: sending signal 'SIGINT' to process[static_transform_publisher-6]
+[INFO] [static_transform_publisher-5]: sending signal 'SIGINT' to process[static_transform_publisher-5]
+[ERROR] [event_visualizer-9]: process has died [pid 254860, exit code -2, cmd '/home/vasu/ugv_project/install/ugv_nodes/lib/ugv_nodes/event_visualizer --ros-args --params-file /tmp/launch_params_kf3jeqtc'].
+[ERROR] [static_transform_publisher-8]: process has died [pid 254857, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher --x 1.07 --z 0.15 --frame-id vehicle_blue/chassis --child-frame-id event_camera --ros-args'].
+[INFO] [static_transform_publisher-4]: sending signal 'SIGINT' to process[static_transform_publisher-4]
+[ERROR] [static_transform_publisher-6]: process has died [pid 254855, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher --x -0.3 --y 0 --z 0.8 --frame-id vehicle_blue/chassis --child-frame-id vehicle_blue/chassis/lidar3d --ros-args'].
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[ERROR] [static_transform_publisher-5]: process has died [pid 254854, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher --x 1.07 --y 0 --z 0.15 --frame-id vehicle_blue/chassis --child-frame-id vehicle_blue/chassis/depth_camera --ros-args'].
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[ERROR] [static_transform_publisher-4]: process has died [pid 254823, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher --x 1.07 --y 0 --z 0.15 --frame-id vehicle_blue/chassis --child-frame-id vehicle_blue/chassis/camera --ros-args'].
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[parameter_bridge-2] [INFO] [1795891617.038302664] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [static_transform_publisher-3]: process has died [pid 254822, exit code -2, cmd '/opt/ros/jazzy/lib/tf2_ros/static_transform_publisher --x 0.5 --y 0 --z 0.4 --frame-id vehicle_blue/chassis --child-frame-id vehicle_blue/chassis/lidar --ros-args'].
+[static_transform_publisher-4] [INFO] [1795891617.038297111] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-3] [INFO] [1795891617.038316902] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-10] [INFO] [1795891617.038399966] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-5] [INFO] [1795891617.038437085] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-7] [INFO] [1795891617.038835338] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-6] [INFO] [1795891617.039066895] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-11] [INFO] [1795891617.039388881] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-8] [INFO] [1795891617.039866122] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-10] [INFO] [1795891617.055843300] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[event_visualizer-12] Traceback (most recent call last):
+[event_visualizer-12]   File "/home/vasu/ugv_project/install/ugv_nodes/lib/ugv_nodes/event_visualizer", line 33, in <module>
+[event_visualizer-12]     sys.exit(load_entry_point('ugv-nodes', 'console_scripts', 'event_visualizer')())
+[event_visualizer-12]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[event_visualizer-12]   File "/home/vasu/ugv_project/build/ugv_nodes/ugv_nodes/event_visualizer.py", line 83, in main
+[event_visualizer-12]     node.destroy_node()
+[event_visualizer-12]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1968, in destroy_node
+[event_visualizer-12]     self.__node.destroy_when_not_in_use()
+[event_visualizer-12] KeyboardInterrupt
+[parameter_bridge-7] [INFO] [1795891617.058731087] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1795891617.062903149] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [event_visualizer-12]: process has died [pid 254869, exit code -2, cmd '/home/vasu/ugv_project/install/ugv_nodes/lib/ugv_nodes/event_visualizer --ros-args -r __node:=drone_event_visualizer --params-file /tmp/launch_params_qbwozsm5 -r /event_camera/events:=/drone/event_camera/events -r /event_camera/event_image:=/drone/event_camera/event_image'].
+[ERROR] [gazebo-1]: process has died [pid 254819, exit code -2, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim -s -r --headless-rendering /home/vasu/ugv_project/install/ugv_sim/share/ugv_sim/worlds/ugv_dronenav_world.sdf --force-version 8'].
+[INFO] [parameter_bridge-10]: process has finished cleanly [pid 254862]
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 254820]
+[INFO] [parameter_bridge-7]: process has finished cleanly [pid 254856]

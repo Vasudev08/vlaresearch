@@ -1,0 +1,64 @@
+[INFO] [launch]: All log files can be found below /home/vasu/.ros/log/2026-11-28-12-54-05-691504-PVFA-N0157659-258514
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [258532]
+[INFO] [parameter_bridge-2]: process started with pid [258534]
+[INFO] [static_transform_publisher-3]: process started with pid [258535]
+[INFO] [static_transform_publisher-4]: process started with pid [258536]
+[INFO] [static_transform_publisher-5]: process started with pid [258570]
+[INFO] [static_transform_publisher-6]: process started with pid [258571]
+[INFO] [parameter_bridge-7]: process started with pid [258572]
+[INFO] [static_transform_publisher-8]: process started with pid [258573]
+[INFO] [event_visualizer-9]: process started with pid [258574]
+[INFO] [parameter_bridge-10]: process started with pid [258575]
+[INFO] [static_transform_publisher-11]: process started with pid [258576]
+[INFO] [event_visualizer-12]: process started with pid [258577]
+[static_transform_publisher-4] [INFO] [1795892045.893257698] [static_transform_publisher_QJscarybAdtPh2T9]: Spinning until stopped - publishing transform
+[static_transform_publisher-4] translation: ('1.070000', '0.000000', '0.150000')
+[static_transform_publisher-4] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-4] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/camera'
+[static_transform_publisher-3] [INFO] [1795892045.893779161] [static_transform_publisher_PpbCQGGSxjxxHhxx]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.500000', '0.000000', '0.400000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/lidar'
+[static_transform_publisher-6] [INFO] [1795892045.912199718] [static_transform_publisher_VMCSr6Sbik6zTh0x]: Spinning until stopped - publishing transform
+[static_transform_publisher-6] translation: ('-0.300000', '0.000000', '0.800000')
+[static_transform_publisher-6] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-6] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/lidar3d'
+[static_transform_publisher-5] [INFO] [1795892045.919826859] [static_transform_publisher_mJ7tBZWli0s755eN]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('1.070000', '0.000000', '0.150000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-5] from 'vehicle_blue/chassis' to 'vehicle_blue/chassis/depth_camera'
+[static_transform_publisher-11] [INFO] [1795892045.931399207] [drone_sensors_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-11] translation: ('0.000000', '0.000000', '-0.080000')
+[static_transform_publisher-11] rotation: ('0.000000', '0.707107', '0.000000', '0.707107')
+[static_transform_publisher-11] from 'drone' to 'drone_sensors'
+[static_transform_publisher-8] [INFO] [1795892045.932394644] [static_transform_publisher_Yo553Vbm2uYXAo14]: Spinning until stopped - publishing transform
+[static_transform_publisher-8] translation: ('1.070000', '0.000000', '0.150000')
+[static_transform_publisher-8] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-8] from 'vehicle_blue/chassis' to 'event_camera'
+[parameter_bridge-2] [INFO] [1795892045.939055934] [ugv_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.941307839] [ugv_bridge]: Creating ROS->GZ Bridge: [/model/vehicle_blue/cmd_vel (geometry_msgs/msg/Twist) -> /model/vehicle_blue/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.942926944] [ugv_bridge]: Creating GZ->ROS Bridge: [/model/vehicle_blue/odometry (gz.msgs.Odometry) -> /model/vehicle_blue/odometry (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-7] [INFO] [1795892045.943378417] [event_camera_bridge]: Creating GZ->ROS Bridge: [/event_camera/image (gz.msgs.Image) -> /event_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.946672657] [ugv_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.947246506] [ugv_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.948531359] [ugv_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795892045.949109299] [drone_bridge]: Creating ROS->GZ Bridge: [/X3/gazebo/command/twist (geometry_msgs/msg/Twist) -> /X3/gazebo/command/twist (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.949186114] [ugv_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.949720334] [ugv_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.950398693] [ugv_bridge]: Creating GZ->ROS Bridge: [/depth_camera/depth (gz.msgs.Image) -> /depth_camera/depth (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795892045.950623002] [drone_bridge]: Creating ROS->GZ Bridge: [/X3/enable (std_msgs/msg/Bool) -> /X3/enable (gz.msgs.Boolean)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.951170578] [ugv_bridge]: Creating GZ->ROS Bridge: [/depth_camera/depth/points (gz.msgs.PointCloudPacked) -> /depth_camera/depth/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795892045.951323376] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/odom_gz (gz.msgs.Odometry) -> /drone/odom_gz (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.952336941] [ugv_bridge]: Creating GZ->ROS Bridge: [/depth_camera/camera_info (gz.msgs.CameraInfo) -> /depth_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795892045.952494632] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/depth (gz.msgs.Image) -> /drone/depth (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.953229336] [ugv_bridge]: Creating GZ->ROS Bridge: [/lidar3d/points (gz.msgs.PointCloudPacked) -> /lidar3d/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.953977745] [ugv_bridge]: Creating GZ->ROS Bridge: [/chase_camera/image (gz.msgs.Image) -> /chase_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795892045.953985459] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/camera_info (gz.msgs.CameraInfo) -> /drone/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795892045.954564880] [ugv_bridge]: Creating GZ->ROS Bridge: [/overview_camera/image (gz.msgs.Image) -> /overview_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795892045.955221289] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/imu (gz.msgs.IMU) -> /drone/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-10] [INFO] [1795892045.955857670] [drone_bridge]: Creating GZ->ROS Bridge: [/drone/event_camera/image (gz.msgs.Image) -> /drone/event_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[gazebo-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-29.8833, -29.8833, -6.63542e-15} max = {29.8833, 29.8833, 5}
+[parameter_bridge-10] [INFO] [1795892052.923594614] [drone_bridge]: Passing message from ROS std_msgs/msg/Bool to Gazebo gz.msgs.Boolean (showing msg only once per type)
+[parameter_bridge-10] [INFO] [1795892052.923694676] [drone_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[parameter_bridge-2] [INFO] [1795892085.784993334] [ugv_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)

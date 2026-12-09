@@ -1,0 +1,7 @@
+{"config": "learned", "scenario": "rock", "outcome": "success", "sim_time": 30.1, "wall_time": 30.4, "distance": 8.5, "final_goal_dist": 1.0, "plans": 2, "max_tilt_deg": 2.5, "known": 0.672}
+{"config": "learned", "scenario": "wall", "outcome": "success", "sim_time": 36.4, "wall_time": 35.3, "distance": 8.0, "final_goal_dist": 1.0, "plans": 6, "max_tilt_deg": 5.1, "known": 0.778}
+{"config": "learned", "scenario": "ramp", "outcome": "success", "sim_time": 60.5, "wall_time": 58.8, "distance": 15.7, "final_goal_dist": 1.0, "plans": 6, "max_tilt_deg": 26.9, "known": 0.697}
+{"config": "learned", "scenario": "cliff", "outcome": "success", "sim_time": 49.7, "wall_time": 51.3, "distance": 17.5, "final_goal_dist": 1.0, "plans": 6, "max_tilt_deg": 21.3, "known": 0.752}
+{"config": "learned", "scenario": "hill", "outcome": "success", "sim_time": 36.5, "wall_time": 36.1, "distance": 9.7, "final_goal_dist": 1.0, "plans": 4, "max_tilt_deg": 33.7, "known": 0.819}
+{"config": "learned", "scenario": "boulders", "outcome": "stuck", "sim_time": 92.0, "wall_time": 90.3, "distance": 10.8, "final_goal_dist": 4.9, "plans": 12, "max_tilt_deg": 14.7, "known": 0.792}
+{"config": "learned", "scenario": "trench", "outcome": "stuck", "sim_time": 87.0, "wall_time": 85.0, "distance": 7.1, "final_goal_dist": 5.7, "plans": 10, "max_tilt_deg": 46.1, "known": 0.656}

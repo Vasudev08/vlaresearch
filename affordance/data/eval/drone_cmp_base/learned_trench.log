@@ -1,0 +1,44 @@
+[INFO] [1795891959.753127183] [vla_navigator]: Goal (0.0, -19.0), server http://127.0.0.1:8790
+[INFO] [1795891959.792951428] [vla_navigator]: Waiting for camera, depth and /ground_truth/odom...
+[INFO] [1795891959.880027526] [vla_navigator]: -> PLANNING
+[INFO] [1795891960.019204661] [vla_navigator]: -> TURN: turn, turning -85 deg
+[INFO] [1795891963.848099763] [vla_navigator]: -> SETTLE
+[INFO] [1795891965.016977180] [vla_navigator]: -> PLANNING
+[INFO] [1795891967.679170555] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.6 s)
+[INFO] [1795891975.698088006] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795891976.877366593] [vla_navigator]: -> PLANNING
+[INFO] [1795891979.293608970] [vla_navigator]: -> FOLLOW: arc path, 20 points (0/10 candidates safe, 2.4 s)
+[INFO] [1795891987.086638353] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795891988.233934457] [vla_navigator]: -> PLANNING
+[INFO] [1795891990.821840455] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.5 s)
+[INFO] [1795891996.089074117] [vla_navigator]: -> SETTLE: not moving, replanning
+[INFO] [1795891997.220964745] [vla_navigator]: -> PLANNING
+[INFO] [1795891999.820110781] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.5 s)
+[INFO] [1795892005.078104875] [vla_navigator]: -> SETTLE: not moving, replanning
+[INFO] [1795892006.215850960] [vla_navigator]: -> PLANNING
+[INFO] [1795892008.704591203] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.4 s)
+[INFO] [1795892011.921554454] [vla_navigator]: -> SETTLE: not moving, replanning
+[INFO] [1795892013.055406893] [vla_navigator]: -> PLANNING
+[INFO] [1795892015.541394254] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.5 s)
+[INFO] [1795892020.793191009] [vla_navigator]: -> SETTLE: not moving, replanning
+[INFO] [1795892021.927378591] [vla_navigator]: -> PLANNING
+[INFO] [1795892024.530918181] [vla_navigator]: -> FOLLOW: vamos path, 6 points (9/9 candidates safe, 2.6 s)
+[INFO] [1795892029.798992841] [vla_navigator]: -> SETTLE: not moving, replanning
+[INFO] [1795892030.953834658] [vla_navigator]: -> PLANNING
+[INFO] [1795892033.545601084] [vla_navigator]: -> FOLLOW: vamos path, 6 points (10/10 candidates safe, 2.6 s)
+[INFO] [1795892038.821101071] [vla_navigator]: -> SETTLE: not moving, replanning
+[INFO] [1795892039.952878216] [vla_navigator]: -> PLANNING
+[INFO] [1795892040.428756181] [vla_navigator]: -> FOLLOW: vamos path, 6 points (8/8 candidates safe, 0.4 s)
+Traceback (most recent call last):
+  File "/home/vasu/ugv_project/install/ugv_nodes/lib/ugv_nodes/vla_navigator", line 33, in <module>
+    sys.exit(load_entry_point('ugv-nodes', 'console_scripts', 'vla_navigator')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vasu/ugv_project/build/ugv_nodes/ugv_nodes/vla_navigator.py", line 405, in main
+    node.drive()  # stop the robot
+    ^^^^^^^^^^^^
+  File "/home/vasu/ugv_project/build/ugv_nodes/ugv_nodes/vla_navigator.py", line 230, in drive
+    self.cmd_pub.publish(msg)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[ros2run]: Process exited with failure 1

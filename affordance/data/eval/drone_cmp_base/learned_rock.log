@@ -1,0 +1,7 @@
+[INFO] [1795891644.817112146] [vla_navigator]: Goal (9.0, 0.0), server http://127.0.0.1:8790
+[INFO] [1795891644.868669713] [vla_navigator]: Waiting for camera, depth and /ground_truth/odom...
+[INFO] [1795891645.588446993] [vla_navigator]: -> PLANNING
+[INFO] [1795891647.475294321] [vla_navigator]: -> FOLLOW: vamos path, 6 points (1/10 candidates safe, 1.8 s)
+[INFO] [1795891663.066035317] [vla_navigator]: -> SETTLE: end of path, replanning
+[INFO] [1795891664.252450776] [vla_navigator]: -> PLANNING
+[INFO] [1795891666.950483356] [vla_navigator]: -> FOLLOW: vamos path, 6 points (1/9 candidates safe, 2.7 s)
